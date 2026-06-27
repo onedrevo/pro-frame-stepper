@@ -1,0 +1,12 @@
+# Build artifacts
+target/
+Cargo.lock
+
+# IDE settings (optional, but good practice)
+.idea/
+.vscode/
+*.swp
+
+# OS files
+.DS_Store
+Thumbs.db

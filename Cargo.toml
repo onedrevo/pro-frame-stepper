@@ -1,0 +1,27 @@
+[package]
+name = "pro-frame-stepper"
+version = "0.1.0"
+edition = "2021"
+description = "High-performance frame-accurate video stepper and lossless PNG capture tool"
+
+[dependencies]
+# GUI Framework - immediate mode, GPU-accelerated (egui 0.35 requires Rust >= 1.92)
+eframe = "0.35"
+egui = "0.35"
+
+# FFmpeg bindings — safe wrapper over ffmpeg-sys-next (libavcodec / libavformat / libswscale)
+ffmpeg-next = { version = "8.1", default-features = false, features = [
+    "codec",
+    "format",
+    "software-scaling",
+] }
+
+# Image export for lossless PNG (raw RGBA → PNG, no re-compression artifacts)
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Native file dialogs (GTK on Linux, NSOpenPanel on macOS, PickFolder on Windows)
+rfd = "0.15"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
